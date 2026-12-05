@@ -9,11 +9,14 @@ Requires Xcode (or the Swift toolchain) on macOS 13+.
 ```sh
 ./build.sh        # builds "build/CSV Viewer.app"
 ./build.sh run    # builds and launches it
+./build.sh install  # installs to /Applications and makes it the default app for .csv and .tsv files
 swift test        # runs the CSV parser tests
 ```
 
-Copy `build/CSV Viewer.app` to `/Applications` to keep it. Open files with
-File > Open (⌘O), by dragging them onto the Dock icon, or with "Open With" in Finder.
+`./build.sh install` copies the app to `/Applications` and sets it as the default
+app for CSV and TSV files (run `swift scripts/set-default-handler.swift` to do only the
+latter). Open files by double-clicking them in Finder, with File > Open (⌘O), or by
+dragging them onto the Dock icon.
 
 ## Features
 
